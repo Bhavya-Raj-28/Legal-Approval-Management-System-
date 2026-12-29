@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#334155">
+  <title>Legal Approval Management System | My Home Group</title>
+  <!-- Favicon: the official My Home Group logo -->
+  <link rel="icon" type="image/png" href="/static/img/my-home-group-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // My Home Group red-and-white theme + colour hierarchy:
+    //   rose = act now · orange = respond · amber = watch · brand = primary CTA ·
+    //   blue = in flow · emerald = done · slate = quiet / secondary.
+    // "brand" 600 is identity + intentional actions — not the same as urgency (rose).
+    // Auth sign-in uses a bright blue CTA to match the login card layout.
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            // The darkest neutral is the logo's black (#211f20) so headings and dark buttons match the brand.
+            slate: { 900: '#211f20' },
+            brand: {
+              50: '#fff1f1',
+              100: '#ffe0e1',
+              200: '#ffc6c8',
+              300: '#ff9a9e',
+              400: '#f85a62',
+              500: '#ee323b',
+              600: '#e61a23',
+              700: '#c0121a',
+              800: '#9a0f15',
+              900: '#6b0a0e',
+              950: '#3f0508',
+            },
+            auth: {
+              blue: '#3b82f6',
+              blueDark: '#2563eb',
+              accent: '#f59a23',
+              field: '#eef2f7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React 18 & ReactDOM 18 -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <!-- Babel Standalone for JSX transformation -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Custom Enterprise CSS -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen">
+  <div id="root">
+    <div class="flex items-center justify-center min-h-screen">
+      <div class="text-center">
+        <div class="w-12 h-12 border-4 border-slate-700 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+        <h2 class="text-lg font-semibold text-slate-800">My Home Group</h2>
+        <p class="text-sm text-slate-500">Legal Approval Management System: loading...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application Script (Babel/JSX) -->
+  <script type="text/babel" src="/static/js/app.js"></script>
+</body>
+</html>

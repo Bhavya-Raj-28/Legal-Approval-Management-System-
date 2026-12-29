@@ -1,2 +1,11 @@
 flask>=3.0.0
 werkzeug>=3.0.0
+python-dotenv>=1.0.0
+pypdf>=4.0.0
+pymupdf>=1.24.0
+pillow>=10.0.0
+# Windows OCR for scanned PDFs / images (Python 3.15-friendly; no onnxruntime wheels yet)
+winocr>=0.0.15; platform_system == "Windows"
+# Optional OCR fallbacks when available for the runtime:
+# pytesseract + system Tesseract, or rapidocr-onnxruntime (+numpy) on supported Python versions
+gunicorn>=22.0.0; platform_system != "Windows"

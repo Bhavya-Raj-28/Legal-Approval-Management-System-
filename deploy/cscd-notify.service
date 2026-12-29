@@ -1,0 +1,15 @@
+[Unit]
+Description=CSCD daily deadline / renewal notification check
+After=network.target cscd.service
+Documentation=file:///opt/cscd/docs/DEPLOYMENT.md
+
+[Service]
+Type=oneshot
+User=cscd
+Group=cscd
+WorkingDirectory=/opt/cscd
+EnvironmentFile=/opt/cscd/.env
+Environment=PYTHONPATH=/opt/cscd/server
+# Additive schema ensure only; never touches the project-root original database.
+ExecStart=/opt/cscd/.venv/bin/python /opt/cscd/server/run_notifications.py
+Nice=10

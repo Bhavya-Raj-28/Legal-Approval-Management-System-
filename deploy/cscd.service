@@ -1,0 +1,26 @@
+[Unit]
+Description=CSCD Legal Approval Management System (Gunicorn)
+After=network.target
+Documentation=file:///opt/cscd/docs/DEPLOYMENT.md
+
+[Service]
+Type=simple
+User=cscd
+Group=cscd
+WorkingDirectory=/opt/cscd
+EnvironmentFile=/opt/cscd/.env
+Environment=PYTHONPATH=/opt/cscd/server
+ExecStart=/opt/cscd/.venv/bin/gunicorn -c /opt/cscd/gunicorn.conf.py wsgi:app
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=on-failure
+RestartSec=5
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/cscd
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

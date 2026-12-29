@@ -1,0 +1,12 @@
+[Unit]
+Description=Run CSCD notification check daily
+Requires=cscd-notify.service
+
+[Timer]
+# Matches CSCD_NOTIFY_TIME default (07:00). Adjust if you change the env var.
+OnCalendar=*-*-* 07:00:00
+Persistent=true
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

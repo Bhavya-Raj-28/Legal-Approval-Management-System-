@@ -1,0 +1,36 @@
+# SQLite databases, journals, and backups
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.bak
+backups/
+
+# Local development data, wherever it is copied into the project
+dev-data/
+
+# Development-only login credentials must never be committed
+DEV_CREDENTIALS.txt
+
+# SMTP / secrets (never commit real passwords)
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Runtime scheduler lock (Linux multi-worker)
+.cscd_scheduler.lock
+
+# Uploaded records may contain private documents
+uploads/
+
+# Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
